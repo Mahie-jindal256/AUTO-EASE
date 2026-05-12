@@ -87,6 +87,19 @@
     .hamburger{display:flex}
     .site-header .nav-inner{padding:12px}
   }
+  .container {
+  width: 95%;
+  margin: auto;
+}
+
+.btn-apply:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.card:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
 
   /* Main layout */
   main{margin-top:84px;min-height:calc(100vh - 220px);padding:48px 0}

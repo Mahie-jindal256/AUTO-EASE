@@ -1,247 +1,3 @@
-// // Mobile menu toggle
-// const hamburger = document.querySelector(".hamburger");
-// const navMenu = document.querySelector(".nav-menu");
-
-// if (hamburger && navMenu) {
-//   hamburger.addEventListener("click", () => {
-//     hamburger.classList.toggle("active");
-//     navMenu.classList.toggle("active");
-//   });
-
-//   // Close mobile menu when clicking on a link
-//   document.querySelectorAll(".nav-link").forEach((n) =>
-//     n.addEventListener("click", () => {
-//       hamburger.classList.remove("active");
-//       navMenu.classList.remove("active");
-//     })
-//   );
-// }
-
-// // Small UI helpers for new theme
-// document.addEventListener('DOMContentLoaded', () => {
-//   // Subtle entrance reveal for elements with .reveal
-//   document.querySelectorAll('.reveal').forEach((el, i) => {
-//     el.style.animationDelay = (i * 60) + 'ms';
-//   });
-
-//   // Simple smooth image loading: add .loaded when each card image finishes
-//   document.querySelectorAll('.card .media, .car-image img').forEach(img=>{
-//     if(img.complete) img.classList.add('loaded');
-//     else img.addEventListener('load', ()=> img.classList.add('loaded'));
-//   });
-// });
-
-// // Smooth scrolling for anchor links
-// document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-//   anchor.addEventListener("click", function (e) {
-//     e.preventDefault();
-//     const target = document.querySelector(this.getAttribute("href"));
-//     if (target) {
-//       target.scrollIntoView({
-//         behavior: "smooth",
-//       });
-//     }
-//   });
-// });
-
-// // Form validation helpers
-// function validateEmail(email) {
-//   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   return re.test(email);
-// }
-
-// function validatePassword(password) {
-//   return password.length >= 6;
-// }
-
-// // Date validation for booking forms
-// function validateDates(startDate, endDate) {
-//   const start = new Date(startDate);
-//   const end = new Date(endDate);
-//   const today = new Date();
-//   today.setHours(0, 0, 0, 0);
-
-//   if (start < today) {
-//     return { valid: false, message: "Start date cannot be in the past" };
-//   }
-
-//   if (end <= start) {
-//     return { valid: false, message: "End date must be after start date" };
-//   }
-// }
-
-//   document.addEventListener("DOMContentLoaded", function () {
-//     // Add click handlers for cards with hover effects
-//     const cards = document.querySelectorAll(
-//       ".car-card, .booking-card, .feature-card"
-//     );
-//     cards.forEach((card) => {
-//       card.addEventListener("mouseenter", function () {
-//         this.style.transform = "translateY(-5px)";
-//       });
-
-//       card.addEventListener("mouseleave", function () {
-//         this.style.transform = "translateY(0)";
-//       });
-//     });
-
-//     // Auto-hide alerts after 5 seconds
-//     const alerts = document.querySelectorAll(".success, .error");
-//     alerts.forEach((alert) => {
-//       setTimeout(() => {
-//         alert.style.opacity = "0";
-//         setTimeout(() => alert.remove(), 300);
-//       }, 5000);
-//     });
-
-//     // Set minimum date for date inputs to today
-//     const dateInputs = document.querySelectorAll('input[type="date"]');
-//     const today = new Date().toISOString().split("T")[0];
-//     dateInputs.forEach((input) => {
-//       input.min = today;
-//     });
-
-//     // Hide skeleton loader when cars are rendered into #carsContainer
-//     const carsContainer = document.getElementById('carsContainer');
-//     const loadingEl = document.getElementById('loading');
-//     if (carsContainer && loadingEl) {
-//       const obs = new MutationObserver(() => {
-//         if (carsContainer.children.length > 0) {
-//           loadingEl.style.display = 'none';
-//           obs.disconnect();
-//         }
-//       });
-//       obs.observe(carsContainer, { childList: true, subtree: false });
-//     }
-
-//     // Close modals with Escape and restore focus
-//     document.addEventListener('keydown', (e) => {
-//       if (e.key === 'Escape') {
-//         document.querySelectorAll('.modal').forEach(m => {
-//           if (m.style.display === 'block' || m.style.display === 'inline-block') {
-//             m.style.display = 'none';
-//           }
-//         });
-//       }
-//     });
-//   });
-
-//   // Monitor modal visibility and lock body scroll when any modal is open
-//   (function(){
-//     const modals = Array.from(document.querySelectorAll('.modal'));
-//     if(!modals.length) return;
-//     const check = ()=>{
-//       const anyOpen = modals.some(m=>{ try{ return window.getComputedStyle(m).display !== 'none' }catch(e){return false} });
-//       if(anyOpen) document.body.classList.add('modal-open'); else document.body.classList.remove('modal-open');
-//     };
-//     // initial check
-//     check();
-//     // observe style attribute changes on each modal
-//     modals.forEach(m=>{
-//       const obs = new MutationObserver(check);
-//       obs.observe(m, { attributes: true, attributeFilter: ['style', 'class'] });
-//     });
-//   })();
-
-// // Utility function to make API calls with authentication
-// async function apiCall(url, options = {}) {
-//   const token = localStorage.getItem("token");
-
-//   const defaultOptions = {
-//     headers: {
-//       "Content-Type": "application/json",
-//     },
-//   };
-
-//   if (token) {
-//     defaultOptions.headers.Authorization = `Bearer ${token}`;
-//   }
-
-//   const mergedOptions = {
-//     ...defaultOptions,
-//     ...options,
-//     headers: {
-//       ...defaultOptions.headers,
-//       ...options.headers,
-//     },
-//   };
-
-//   try {
-//     const response = await fetch(url, mergedOptions);
-
-//     if (response.status === 401) {
-//       // Unauthorized - token might be expired
-//       logout();
-//       throw new Error("Session expired. Please login again.");
-//     }
-
-//     return response;
-//   } catch (error) {
-//     throw error;
-//   }
-// }
-
-// // Setup WebSocket connection (Socket.IO)
-// ;(function () {
-//   // Guard against pages where the Socket.IO client script wasn't included
-//   if (typeof io === "undefined") {
-//     console.warn("Socket.IO client not available: 'io' is undefined");
-//     return;
-//   }
-
-//   try {
-//     const socket = io();
-
-//     socket.on("connect", () => {
-//       console.log("Connected to WebSocket server", socket.id);
-//     });
-
-//     socket.on("booking:created", (booking) => {
-//       console.log("New booking received via socket:", booking);
-//       // Basic user-visible notification — customize as needed
-//       if (document) {
-//         const banner = document.createElement("div");
-//         banner.className = "socket-notice";
-//         banner.textContent = `New booking made for car ${booking.carId} (ID: ${booking._id})`;
-//         banner.style.position = "fixed";
-//         banner.style.right = "20px";
-//         banner.style.bottom = "20px";
-//         banner.style.background = "#2b8a3e";
-//         banner.style.color = "#fff";
-//         banner.style.padding = "10px 14px";
-//         banner.style.borderRadius = "6px";
-//         banner.style.zIndex = 10000;
-//         document.body.appendChild(banner);
-//         setTimeout(() => banner.remove(), 5000);
-//       }
-//     });
-
-//     socket.on("booking:cancelled", (booking) => {
-//       console.log("Booking cancelled via socket:", booking);
-//       if (document) {
-//         const banner = document.createElement("div");
-//         banner.className = "socket-notice";
-//         banner.textContent = `Booking cancelled (ID: ${booking._id})`;
-//         banner.style.position = "fixed";
-//         banner.style.right = "20px";
-//         banner.style.bottom = "20px";
-//         banner.style.background = "#b02a37";
-//         banner.style.color = "#fff";
-//         banner.style.padding = "10px 14px";
-//         banner.style.borderRadius = "6px";
-//         banner.style.zIndex = 10000;
-//         document.body.appendChild(banner);
-//         setTimeout(() => banner.remove(), 5000);
-//       }
-//     });
-//   } catch (err) {
-//     console.warn("Socket.IO client initialization failed:", err);
-//   }
-// })();
-
-
-
-
 // ======= Mobile menu toggle =======
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
@@ -260,17 +16,22 @@ if (hamburger && navMenu) {
   );
 }
 
-// ======= DOMContentLoaded helpers =======
+// ======= DOM Loaded =======
 document.addEventListener("DOMContentLoaded", () => {
-  // Animate .reveal elements
+  // Animate reveal items
   document.querySelectorAll(".reveal").forEach((el, i) => {
     el.style.animationDelay = i * 60 + "ms";
   });
 
   // Smooth image loading
-  document.querySelectorAll(".card .media, .car-image img").forEach((img) => {
-    if (img.complete) img.classList.add("loaded");
-    else img.addEventListener("load", () => img.classList.add("loaded"));
+  document.querySelectorAll(".card img, .car-image img").forEach((img) => {
+    if (img.complete) {
+      img.classList.add("loaded");
+    } else {
+      img.addEventListener("load", () => {
+        img.classList.add("loaded");
+      });
+    }
   });
 
   // Auto-hide alerts
@@ -278,279 +39,429 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       alert.style.opacity = "0";
       setTimeout(() => alert.remove(), 300);
-    }, 5000);
+    }, 4000);
   });
 
-  // Date inputs min today
+  // Date minimum today
   const today = new Date().toISOString().split("T")[0];
+
   document.querySelectorAll('input[type="date"]').forEach((input) => {
     input.min = today;
   });
 
-  // Card hover effects
-  document.querySelectorAll(".car-card, .booking-card, .feature-card").forEach((card) => {
-    card.addEventListener("mouseenter", () => (card.style.transform = "translateY(-5px)"));
-    card.addEventListener("mouseleave", () => (card.style.transform = "translateY(0)"));
-  });
+  // Hover effect
+  document
+    .querySelectorAll(".car-card, .booking-card, .feature-card")
+    .forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        card.style.transform = "translateY(-5px)";
+      });
 
-  // Hide loader when cars rendered
-  const carsContainer = document.getElementById("carsContainer");
-  const loadingEl = document.getElementById("loading");
-  if (carsContainer && loadingEl) {
-    const obs = new MutationObserver(() => {
-      if (carsContainer.children.length > 0) {
-        loadingEl.style.display = "none";
-        obs.disconnect();
-      }
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "translateY(0)";
+      });
     });
-    obs.observe(carsContainer, { childList: true });
-  }
 
-  // Admin navbar toggle based on token and role
+  // Navbar Login / Logout
   const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role"); // e.g., "admin" or "superadmin"
-    if (token) {
+  const role = localStorage.getItem("role");
+
+  if (token) {
     document.getElementById("login-link")?.style.setProperty("display", "none");
     document.getElementById("signup-link")?.style.setProperty("display", "none");
     document.getElementById("logout-link")?.style.setProperty("display", "block");
-    // show admin link for both admin and superadmin
-    if (role === "admin" || role === "superadmin") document.getElementById("admin-link")?.style.setProperty("display", "block");
-    // show superadmin link only for superadmin
-    if (role === "superadmin") document.getElementById("superadmin-link")?.style.setProperty("display", "block");
+
+    if (role === "admin" || role === "superadmin") {
+      document.getElementById("admin-link")?.style.setProperty("display", "block");
+    }
+
+    if (role === "superadmin") {
+      document.getElementById("superadmin-link")?.style.setProperty("display", "block");
+    }
   }
 
-  // Close modals with Escape
+  // Escape closes modal
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      document.querySelectorAll(".modal").forEach((m) => {
-        if (window.getComputedStyle(m).display !== "none") m.style.display = "none";
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.style.display = "none";
       });
     }
   });
 });
 
-// ======= Modal scroll lock =======
-(function () {
-  const modals = Array.from(document.querySelectorAll(".modal"));
-  if (!modals.length) return;
-
-  const check = () => {
-    const anyOpen = modals.some(
-      (m) => window.getComputedStyle(m).display !== "none"
-    );
-    document.body.classList.toggle("modal-open", anyOpen);
-  };
-  check();
-
-  modals.forEach((m) => {
-    const obs = new MutationObserver(check);
-    obs.observe(m, { attributes: true, attributeFilter: ["style", "class"] });
-  });
-})();
-
-// ======= Validation helpers =======
+// ======= Validation =======
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
+
 function validatePassword(password) {
   return password.length >= 6;
 }
+
 function validateDates(startDate, endDate) {
   const start = new Date(startDate);
   const end = new Date(endDate);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
-  if (start < today) return { valid: false, message: "Start date cannot be in the past" };
-  if (end <= start) return { valid: false, message: "End date must be after start date" };
+  if (end <= start) {
+    return {
+      valid: false,
+      message: "End date must be after start date",
+    };
+  }
+
   return { valid: true };
 }
 
-// ======= API utility =======
+// ======= API Call =======
 async function apiCall(url, options = {}) {
   const token = localStorage.getItem("token");
-  const defaultOptions = { headers: { "Content-Type": "application/json" } };
-  if (token) defaultOptions.headers.Authorization = `Bearer ${token}`;
-  const merged = { ...defaultOptions, ...options, headers: { ...defaultOptions.headers, ...options.headers } };
 
-  try {
-    const response = await fetch(url, merged);
-    if (response.status === 401) {
-      logout();
-      throw new Error("Session expired. Please login again.");
-    }
-    return response;
-  } catch (err) {
-    throw err;
+  const defaultOptions = {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  if (token) {
+    defaultOptions.headers.Authorization = `Bearer ${token}`;
   }
+
+  const mergedOptions = {
+    ...defaultOptions,
+    ...options,
+    headers: {
+      ...defaultOptions.headers,
+      ...options.headers,
+    },
+  };
+
+  const response = await fetch(url, mergedOptions);
+
+  if (response.status === 401) {
+    logout();
+    throw new Error("Session expired");
+  }
+
+  return response;
 }
 
 // ======= Logout =======
 function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("role");
+
   window.location.href = "/login";
 }
 
-// ======= Add Car Form =======
+// ======= LOCATION FEATURE =======
+function getUserLocation() {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      try {
+        const response = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`
+        );
+
+        const data = await response.json();
+
+        const city =
+          data.address.city ||
+          data.address.town ||
+          data.address.village ||
+          "";
+
+        const locationInput = document.getElementById("locationInput");
+
+        if (locationInput) {
+          locationInput.value = city;
+        }
+
+        showLocationBanner(city);
+      } catch (err) {
+        console.error(err);
+      }
+    },
+    (err) => {
+      console.error(err);
+      alert("Location access denied");
+    }
+  );
+}
+
+// ======= Location banner =======
+function showLocationBanner(city) {
+  const existing = document.querySelector(".location-banner");
+
+  if (existing) existing.remove();
+
+  const banner = document.createElement("div");
+
+  banner.className = "location-banner";
+
+  banner.innerHTML = `
+    📍 Showing cars near <strong>${city}</strong>
+  `;
+
+  Object.assign(banner.style, {
+    position: "fixed",
+    top: "20px",
+    right: "20px",
+    background: "#2563eb",
+    color: "#fff",
+    padding: "12px 18px",
+    borderRadius: "12px",
+    zIndex: "9999",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
+    animation: "fadeIn 0.4s ease",
+  });
+
+  document.body.appendChild(banner);
+
+  setTimeout(() => {
+    banner.remove();
+  }, 4000);
+}
+
+// ======= Use my location button =======
+const locationBtn = document.getElementById("useLocationBtn");
+
+if (locationBtn) {
+  locationBtn.addEventListener("click", getUserLocation);
+}
+
+// ======= Attractive Booking Popup =======
+function showBookingSuccess(carName) {
+  const popup = document.createElement("div");
+
+  popup.innerHTML = `
+    <div style="
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: popIn 0.3s ease;
+    ">
+      <h2 style="color:#16a34a;">✅ Booking Confirmed</h2>
+      <p style="margin-top:10px;">
+        Your booking for <strong>${carName}</strong> is successful.
+      </p>
+
+      <img 
+        src="https://cdn-icons-png.flaticon.com/512/845/845646.png"
+        width="90"
+        style="margin-top:15px;"
+      />
+
+      <button id="closePopupBtn" style="
+        margin-top:20px;
+        padding:10px 20px;
+        border:none;
+        background:#2563eb;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;
+      ">
+        Awesome 🚗
+      </button>
+    </div>
+  `;
+
+  Object.assign(popup.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    width: "100%",
+    height: "100%",
+    background: "rgba(0,0,0,0.5)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: "10000",
+  });
+
+  document.body.appendChild(popup);
+
+  document
+    .getElementById("closePopupBtn")
+    .addEventListener("click", () => {
+      popup.remove();
+    });
+}
+
+// ======= Booking Buttons =======
+document.addEventListener("click", (e) => {
+  const bookBtn = e.target.closest(".book-btn");
+
+  if (bookBtn) {
+    const carName = bookBtn.getAttribute("data-car") || "Car";
+
+    showBookingSuccess(carName);
+  }
+});
+
+// ======= Add Car =======
 const addCarForm = document.getElementById("addCarForm");
+
 if (addCarForm) {
   addCarForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+
     const data = {
       model: addCarForm.model.value,
       type: addCarForm.type.value,
       pricePerDay: parseFloat(addCarForm.pricePerDay.value),
+      location: addCarForm.location.value,
       imageUrl: addCarForm.imageUrl.value,
     };
+
     try {
-      const res = await apiCall("/api/cars", { method: "POST", body: JSON.stringify(data) });
+      const res = await apiCall("/api/cars", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+
       if (res.ok) {
-        document.getElementById("addCarMessage").textContent = "Car added successfully!";
+        alert("Car added successfully");
+
         addCarForm.reset();
-        document.getElementById("addCarModal").style.display = "none";
-        loadAdminCars(); // refresh car list
+
+        loadAdminCars();
       } else {
-        const err = await res.json();
-        document.getElementById("addCarMessage").textContent = err.message || "Failed to add car";
+        alert(result.message);
       }
     } catch (err) {
-      document.getElementById("addCarMessage").textContent = err.message;
+      console.error(err);
+      alert("Failed to add car");
     }
   });
 }
 
-// ======= Admin Car/Booking Loading =======
+// ======= Load Admin Cars =======
 async function loadAdminCars() {
   try {
     const res = await apiCall("/api/admin/cars");
+
     const cars = await res.json();
+
     const container = document.getElementById("adminCarsContainer");
-    container.innerHTML = cars.map(car => `
+
+    if (!container) return;
+
+    container.innerHTML = cars
+      .map(
+        (car) => `
       <div class="admin-car-card">
-        <div class="car-media" style="background-image:url('${car.imageUrl || ''}')"></div>
-        <div class="car-meta">
-          <h3>${car.model}</h3>
-          <div class="car-type">${car.type || '—'}</div>
-          <div class="car-price">$${(car.pricePerDay||0).toFixed(2)}/day</div>
-          <div class="car-actions">
-            <button class="btn btn-primary btn-small edit-car" data-id="${car._id}">Edit</button>
-            <button class="btn btn-danger btn-small delete-car" data-id="${car._id}">Delete</button>
-          </div>
-        </div>
+        <img 
+          src="${car.imageUrl}" 
+          alt="${car.model}"
+          style="
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            border-radius:12px;
+          "
+        />
+
+        <h3>${car.model}</h3>
+
+        <p>${car.type}</p>
+
+        <p>📍 ${car.location || "Delhi"}</p>
+
+        <p>💰 $${car.pricePerDay}/day</p>
+
+        <button 
+          class="delete-car"
+          data-id="${car._id}"
+        >
+          Delete
+        </button>
       </div>
-    `).join("");
+    `
+      )
+      .join("");
   } catch (err) {
-    console.error("Failed to load admin cars", err);
+    console.error(err);
   }
 }
 
-async function loadAdminBookings() {
+// ======= Delete Car =======
+document.addEventListener("click", async (e) => {
+  const delBtn = e.target.closest(".delete-car");
+
+  if (!delBtn) return;
+
+  const id = delBtn.getAttribute("data-id");
+
+  if (!confirm("Delete this car?")) return;
+
   try {
-    const res = await apiCall("/api/admin/bookings");
-    const bookings = await res.json();
-    const container = document.getElementById("adminBookingsContainer");
-    container.innerHTML = bookings.map(b => {
-      const started = b.startDate ? (new Date(b.startDate) <= new Date()) : false;
-      const cancelDisabled = b.status !== 'booked' || started;
-      return `
-      <div class="admin-booking-card">
-        <div class="booking-info">
-          <h3>Booking #${b._id}</h3>
-          <p><strong>Car:</strong> ${b.carModel}</p>
-          <p><strong>User:</strong> ${b.userName}</p>
-          <p><strong>From:</strong> ${b.startDate} <strong>To:</strong> ${b.endDate}</p>
-          <p><strong>Status:</strong> ${b.status}</p>
-        </div>
-        <div class="booking-actions">
-          <button class="btn btn-danger btn-small cancel-booking" data-id="${b._id}" ${cancelDisabled? 'disabled': ''}>Cancel</button>
-        </div>
-      </div>`;
-    }).join("");
+    const res = await apiCall(`/api/cars/${id}`, {
+      method: "DELETE",
+    });
+
+    if (res.ok) {
+      loadAdminCars();
+    }
   } catch (err) {
-    console.error("Failed to load admin bookings", err);
-  }
-}
-
-// Auto-load admin dashboard data if on admin page
-if (document.getElementById("adminCarsContainer")) loadAdminCars();
-if (document.getElementById("adminBookingsContainer")) loadAdminBookings();
-
-// Delegate admin actions: delete car, cancel booking, edit redirect
-document.addEventListener('click', async (e) => {
-  const del = e.target.closest('.delete-car');
-  if (del) {
-    const id = del.getAttribute('data-id');
-    if (!id) return;
-    if (!confirm('Delete this car? This action cannot be undone.')) return;
-    try {
-      const res = await apiCall(`/api/cars/${id}`, { method: 'DELETE' });
-      if (res.ok) {
-        loadAdminCars();
-      } else {
-        const err = await res.json();
-        alert(err.message || 'Delete failed');
-      }
-    } catch (err) {
-      console.error('Delete failed', err);
-      alert('Network error');
-    }
-    return;
-  }
-
-  const cancelBtn = e.target.closest('.cancel-booking');
-  if (cancelBtn) {
-    const id = cancelBtn.getAttribute('data-id');
-    if (!id) return;
-    if (!confirm('Cancel this booking?')) return;
-    try {
-      const res = await apiCall(`/api/bookings/cancel/${id}`, { method: 'PUT' });
-      if (res.ok) {
-        loadAdminBookings();
-      } else {
-        const err = await res.json();
-        alert(err.message || 'Cancel failed');
-      }
-    } catch (err) {
-      console.error('Cancel failed', err);
-      alert('Network error');
-    }
-    return;
-  }
-
-  const edit = e.target.closest('.edit-car');
-  if (edit) {
-    const id = edit.getAttribute('data-id');
-    if (id) window.location.href = `/edit-car?carId=${id}`;
+    console.error(err);
   }
 });
 
-// ======= WebSocket notifications =======
+// ======= Load Admin Cars Automatically =======
+if (document.getElementById("adminCarsContainer")) {
+  loadAdminCars();
+}
+
+// ======= SOCKET.IO =======
 (function () {
   if (typeof io === "undefined") return;
+
   try {
     const socket = io();
-    socket.on("booking:created", showBookingNotification);
-    socket.on("booking:cancelled", showBookingNotification);
 
-    function showBookingNotification(booking) {
+    socket.on("connect", () => {
+      console.log("Socket connected");
+    });
+
+    socket.on("booking:created", (booking) => {
       const banner = document.createElement("div");
-      banner.className = "socket-notice";
-      banner.textContent = booking._id ? `Booking updated (ID: ${booking._id})` : "New booking received";
+
+      banner.innerHTML = `
+        🚗 New Booking for ${booking.carModel || "Car"}
+      `;
+
       Object.assign(banner.style, {
         position: "fixed",
         right: "20px",
         bottom: "20px",
-        background: booking.status === "cancelled" ? "#b02a37" : "#2b8a3e",
+        background: "#16a34a",
         color: "#fff",
-        padding: "10px 14px",
-        borderRadius: "6px",
-        zIndex: 10000,
+        padding: "14px 18px",
+        borderRadius: "10px",
+        zIndex: "9999",
       });
+
       document.body.appendChild(banner);
-      setTimeout(() => banner.remove(), 5000);
-    }
+
+      setTimeout(() => {
+        banner.remove();
+      }, 4000);
+    });
   } catch (err) {
-    console.warn("Socket.IO init failed:", err);
+    console.error(err);
   }
 })();

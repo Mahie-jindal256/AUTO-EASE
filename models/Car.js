@@ -35,4 +35,109 @@ const carSchema = new mongoose.Schema({
   },
 });
 
+function displayCars(cars) {
+  const container = document.getElementById("carsContainer");
+
+  if (!cars || cars.length === 0) {
+    container.innerHTML = "<h2>No cars found</h2>";
+    return;
+  }
+
+  const sampleImages = [
+    "https://images.unsplash.com/photo-1502877338535-766e1452684a",
+    "https://images.unsplash.com/photo-1494976388531-d1058494cdd8",
+    "https://images.unsplash.com/photo-1549924231-f129b911e442",
+    "https://images.unsplash.com/photo-1552519507-da3b142c6e3d",
+    "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+  ];
+
+  container.innerHTML = cars
+    .map((car, idx) => {
+      const imageSrc =
+        car.imageUrl ||
+        `${sampleImages[idx % sampleImages.length]}?auto=format&fit=crop&w=1200&q=80`;
+
+      return `
+      <article class="card reveal">
+        
+        <img
+          class="media"
+          src="${imageSrc}"
+          alt="${car.model || "Car"}"
+          onerror="this.src='https://placehold.co/600x360?text=Car'"
+        >
+
+        <div class="card-body">
+
+          <h3>${car.model || "Unknown Car"}</h3>
+
+          <div class="meta-row">
+            <span class="car-type">
+              ${car.type || "N/A"}
+            </span>
+
+            <strong class="car-price">
+              $${car.pricePerDay || 0}/day
+            </strong>
+          </div>
+
+          <p class="car-desc">
+            ${
+              car.description ||
+              "Premium rental car available for booking."
+            }
+          </p>
+
+          <div class="badges">
+            ${
+              car.features && car.features.length
+                ? car.features
+                    .slice(0, 3)
+                    .map(
+                      (f) => `
+                  <span class="badge">${f}</span>
+                `
+                    )
+                    .join("")
+                : ""
+            }
+          </div>
+
+          <div class="meta">
+
+            <div class="availability">
+              <span class="badge">
+                Available
+              </span>
+            </div>
+
+            <div class="actions">
+
+              <button
+                class="btn-apply"
+                onclick="openBookingModal(
+                  '${car._id}',
+                  '${car.model}',
+                  ${car.pricePerDay || 0}
+                )"
+              >
+                Book
+              </button>
+
+              <button
+                class="btn-reset"
+                onclick="openDetailsModal('${car._id}')"
+              >
+                Details
+              </button>
+
+            </div>
+          </div>
+        </div>
+      </article>
+      `;
+    })
+    .join("");
+}
+
 module.exports = mongoose.model("Car", carSchema);
